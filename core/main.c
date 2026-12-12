@@ -15,6 +15,7 @@
 #include "tty.h"
 #include "pty.h"
 #include "xHCI.h"
+#include "network.h"
 
 #include "io.h"
 #include "fat32.h"
@@ -550,6 +551,8 @@ static void init_subsystems(void) {
     
     // Initialize AC97 sound card
     ac97_init();
+    
+    network_init();
 
     sysfs_init_subsystems();
     vfs_mount("/sys", "sysfs", "sysfs", sysfs_get_ops(), NULL);
